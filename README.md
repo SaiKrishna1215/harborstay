@@ -2,6 +2,8 @@
 
 Corporate housing coordination app. Administrators create requester and supplier accounts with an email and password. Requesters submit housing needs, suppliers propose properties, and requesters select one option.
 
+Product behavior, APIs, status rules, and UI map: [KNOWLEDGE.md](KNOWLEDGE.md).
+
 ## Stack
 
 - `client/` — React, Vite, React Router
@@ -27,6 +29,22 @@ docker compose logs seed
 ```
 
 Optional overrides live in `.env` (see `.env.example`). Stop the stack with `docker compose down`. Database files stay in the `mongo-data` volume.
+
+## Host on Render
+
+Render does not run this Docker Compose stack as one unit. Use one Render Web Service for the UI and API, and MongoDB Atlas for the database.
+
+1. Create a free MongoDB Atlas cluster, database user, and network access for Render.
+2. Push this repository to GitHub.
+3. In Render, create a Blueprint from `render.yaml`, or create a Web Service with:
+   - Build command: `npm ci --prefix client && npm run build --prefix client && npm ci --prefix server`
+   - Start command: `npm start --prefix server`
+   - Health check path: `/api/health`
+4. Set `MONGO_URI` to the Atlas connection string, including the `harborstay` database name.
+5. After the first deploy, open the Render Shell and run `npm run seed:admin --prefix server`. Save the printed admin password.
+6. Sign in at `https://YOUR-SERVICE.onrender.com/admin/login`.
+
+`CLIENT_URL` can stay unset on Render. The server uses `RENDER_EXTERNAL_URL` when `CLIENT_URL` is missing.
 
 ## Prerequisites for local Node development
 
@@ -115,7 +133,9 @@ Requesters can cancel a request while it is `open` or `options_received`. After 
 client/              React UI, nginx image
 server/              Express API, models, seed script
 compose.yaml         MongoDB + API + web
+render.yaml          Render Blueprint for UI + API
 .env.example         Docker Compose overrides
 server/.env.example
 README.md
+KNOWLEDGE.md
 ```

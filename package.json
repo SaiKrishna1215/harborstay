@@ -8,6 +8,8 @@
     "dev:server": "npm run dev --prefix server",
     "dev:client": "npm run dev --prefix client",
     "seed:admin": "npm run seed:admin --prefix server",
+    "build": "npm ci --prefix client && npm run build --prefix client && npm ci --prefix server",
+    "start": "npm start --prefix server",
     "start:mongo": "docker start harborstay-mongo || docker run -d --name harborstay-mongo -p 27017:27017 mongo:7",
     "docker:up": "docker compose up --build -d",
     "docker:logs": "docker compose logs -f",
