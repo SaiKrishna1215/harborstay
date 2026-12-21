@@ -37,7 +37,7 @@ Render does not run this Docker Compose stack as one unit. Use one Render Web Se
 1. Create a free MongoDB Atlas cluster, database user, and network access for Render.
 2. Push this repository to GitHub.
 3. In Render, create a Blueprint from `render.yaml`, or create a Web Service with:
-   - Build command: `npm ci --prefix client && npm run build --prefix client && npm ci --prefix server`
+   - Build command: `npm ci --include=dev --prefix client && npm run build --prefix client && npm ci --omit=dev --prefix server`
    - Start command: `npm start --prefix server`
    - Health check path: `/api/health`
 4. Set `MONGO_URI` to the Atlas connection string, including the `harborstay` database name.
@@ -74,12 +74,12 @@ cp server/.env.example server/.env
 
 Edit `server/.env` if needed. Local defaults:
 
-| Variable | Purpose |
-|---|---|
-| `MONGO_URI` | MongoDB connection string |
-| `JWT_SECRET` | Secret used to sign auth cookies |
+| Variable     | Purpose                                       |
+| ------------ | --------------------------------------------- |
+| `MONGO_URI`  | MongoDB connection string                     |
+| `JWT_SECRET` | Secret used to sign auth cookies              |
 | `CLIENT_URL` | React origin, default `http://localhost:5173` |
-| `PORT` | API port, default `4000` |
+| `PORT`       | API port, default `4000`                      |
 
 ## Seed the first admin
 
