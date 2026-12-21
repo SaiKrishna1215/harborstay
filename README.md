@@ -1,0 +1,121 @@
+# HarborStay
+
+Corporate housing coordination app. Administrators create requester and supplier accounts with an email and password. Requesters submit housing needs, suppliers propose properties, and requesters select one option.
+
+## Stack
+
+- `client/` — React, Vite, React Router
+- `server/` — Express, Mongoose, JWT in httpOnly cookies
+- MongoDB for users, requests, and options
+
+## Run the full stack in Docker
+
+This is the recommended way to host the whole application: MongoDB, API, and web UI.
+
+```bash
+docker compose up --build -d
+```
+
+- App: [http://localhost:8081](http://localhost:8081)
+- Admin login: [http://localhost:8081/admin/login](http://localhost:8081/admin/login)
+- Shared login: [http://localhost:8081/login](http://localhost:8081/login)
+
+On first start, Compose seeds the admin account. Read the generated password from the seed logs:
+
+```bash
+docker compose logs seed
+```
+
+Optional overrides live in `.env` (see `.env.example`). Stop the stack with `docker compose down`. Database files stay in the `mongo-data` volume.
+
+## Prerequisites for local Node development
+
+- Node.js 18+
+- MongoDB running locally on `mongodb://127.0.0.1:27017`
+
+If MongoDB is not installed, Docker works well:
+
+```bash
+docker run -d --name harborstay-mongo -p 27017:27017 mongo:7
+```
+
+If that container already exists:
+
+```bash
+docker start harborstay-mongo
+```
+
+## Setup
+
+From the repository root:
+
+```bash
+npm run install:all
+cp server/.env.example server/.env
+```
+
+Edit `server/.env` if needed. Local defaults:
+
+| Variable | Purpose |
+|---|---|
+| `MONGO_URI` | MongoDB connection string |
+| `JWT_SECRET` | Secret used to sign auth cookies |
+| `CLIENT_URL` | React origin, default `http://localhost:5173` |
+| `PORT` | API port, default `4000` |
+
+## Seed the first admin
+
+```bash
+npm run seed:admin
+```
+
+The script creates `admin@harborstay.local` if no admin exists, prints the email and a generated password **once**, and stores only the password hash. Save that password. Running the script again does not reset it.
+
+## Run locally
+
+Start MongoDB, then:
+
+```bash
+npm run dev
+```
+
+- App: [http://localhost:5173](http://localhost:5173)
+- API: [http://localhost:4000](http://localhost:4000)
+
+You can also run each side separately:
+
+```bash
+npm run dev:server
+npm run dev:client
+```
+
+## How to use it
+
+1. Open `/admin/login` and sign in with the seeded admin.
+2. Create a requester and a supplier from `/admin/users` with an email, password, and role.
+3. Requesters and suppliers sign in at `/login`. Admins use `/admin/login`.
+4. Users can reset their password from `/reset-password` or from **Reset password** after signing in.
+5. The requester creates a housing request at `/requests/new`.
+6. The supplier opens `/opportunities`, reviews the request, and submits an option.
+7. The requester opens the request, compares options, and selects one. Other submitted options are declined.
+
+Requesters can cancel a request while it is `open` or `options_received`. After an option is selected, cancellation is closed.
+
+## Auth notes
+
+- JWT is stored in an httpOnly cookie.
+- Every protected API route checks the user role.
+- Admin login rejects requester and supplier accounts. Shared login rejects admin accounts.
+- Passwords are hashed with bcrypt.
+- Admins can set a new password for an existing user from the accounts table.
+
+## Project layout
+
+```
+client/              React UI, nginx image
+server/              Express API, models, seed script
+compose.yaml         MongoDB + API + web
+.env.example         Docker Compose overrides
+server/.env.example
+README.md
+```

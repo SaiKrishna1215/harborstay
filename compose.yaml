@@ -1,0 +1,81 @@
+# HarborStay full stack: MongoDB, API, and web UI.
+# JWT_SECRET fallback is for local Docker startup only. Override it in .env.
+
+services:
+  mongo:
+    image: mongo:7.0
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+    restart: unless-stopped
+
+  seed:
+    image: harborstay-api:local
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    command: ["node", "src/scripts/seedAdmin.js"]
+    environment:
+      MONGO_URI: mongodb://mongo:27017/harborstay
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@harborstay.local}
+    depends_on:
+      mongo:
+        condition: service_healthy
+    restart: "no"
+
+  api:
+    image: harborstay-api:local
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    environment:
+      NODE_ENV: production
+      MONGO_URI: mongodb://mongo:27017/harborstay
+      JWT_SECRET: ${JWT_SECRET:-harborstay-docker-dev-secret-change-me}
+      CLIENT_URL: ${CLIENT_URL:-http://localhost:8081}
+      PORT: "4000"
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+    depends_on:
+      mongo:
+        condition: service_healthy
+      seed:
+        condition: service_completed_successfully
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:4000/api/health').then((r)=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+        ]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 15s
+    restart: unless-stopped
+
+  web:
+    image: harborstay-web:local
+    build:
+      context: ./client
+      dockerfile: Dockerfile
+    ports:
+      - "127.0.0.1:${WEB_PORT:-8081}:8080"
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 10s
+    restart: unless-stopped
+
+volumes:
+  mongo-data:

@@ -1,0 +1,16 @@
+.git/
+.gitignore
+.vscode/
+.idea/
+*.md
+node_modules/
+dist/
+npm-debug.log*
+.env
+.env.*
+**/.npmrc
+coverage/
+.DS_Store
+Dockerfile
+.dockerignore
+nginx.conf.bak
