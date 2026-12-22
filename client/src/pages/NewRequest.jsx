@@ -75,7 +75,9 @@ export default function NewRequest() {
     if (form.checkInDate && form.checkOutDate && form.checkOutDate <= form.checkInDate) {
       next.checkOutDate = 'Check-out must be after check-in';
     }
-    if (Number(form.maxPrice) < Number(form.minPrice)) {
+    if (form.minPrice === '') next.minPrice = 'Required';
+    if (form.maxPrice === '') next.maxPrice = 'Required';
+    if (form.minPrice !== '' && form.maxPrice !== '' && Number(form.maxPrice) < Number(form.minPrice)) {
       next.maxPrice = 'Max must be greater than or equal to min';
     }
     if (form.bringingPets === 'yes') {
@@ -269,6 +271,7 @@ export default function NewRequest() {
               value={form.minPrice}
               onChange={(e) => update('minPrice', e.target.value)}
             />
+            {errors.minPrice && <span className="field-error">{errors.minPrice}</span>}
           </label>
           <label>
             Max price

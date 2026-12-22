@@ -77,7 +77,11 @@ export default function RequestDetail() {
       <div className="card stack">
         <h2>Supplier options</h2>
         {options.length === 0 ? (
-          <div className="empty">No options yet. Suppliers can respond while this request is open.</div>
+          <div className="empty">
+            {canCancel
+              ? 'No options yet. Suppliers can respond while this request is open.'
+              : 'No options were submitted for this request.'}
+          </div>
         ) : (
           options.map((option) => (
             <article

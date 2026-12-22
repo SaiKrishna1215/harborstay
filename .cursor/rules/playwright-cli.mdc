@@ -1,0 +1,19 @@
+---
+description: HarborStay Playwright CLI conventions for browsing the app, planning tests, generating specs, and healing failures with playwright-cli.
+globs: e2e/**,specs/**,playwright.config.js
+alwaysApply: false
+---
+
+# HarborStay Playwright CLI
+
+Follow `.claude/skills/playwright-cli/SKILL.md` and its references. In this repo:
+
+- Tests live in `e2e/`. The seed is `e2e/seed.spec.ts`.
+- Plans live in `specs/<feature>.plan.md`.
+- Default app URL is `http://localhost:8081`. Override with `BASE_URL`.
+- Prefer `npx playwright cli` when the global `playwright-cli` command is missing.
+- Start plan, generate, and heal sessions from the seed with `npx playwright test e2e/seed.spec.ts --debug=cli`, then attach with `playwright-cli`.
+- Use role-based locators. HarborStay has no `data-testid` attributes.
+- Do not hard-code the seeded admin password. Read `ADMIN_EMAIL` and `ADMIN_PASSWORD` from the environment.
+- Keep scenarios independent. Use unique emails per run.
+- Do not commit storage-state files, cookies, or `.playwright-cli/` output.

@@ -50,7 +50,9 @@ export default function Requests() {
                   </td>
                   <td>
                     {formatDate(item.checkInDate)} – {formatDate(item.checkOutDate)}
-                    <div className="hint">{item.lengthOfStay} nights</div>
+                    <div className="hint">
+                      {item.lengthOfStay} {item.lengthOfStay === 1 ? 'night' : 'nights'}
+                    </div>
                   </td>
                   <td>
                     {item.currency} {item.minPrice}–{item.maxPrice} / {item.rateType}

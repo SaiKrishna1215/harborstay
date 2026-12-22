@@ -32,7 +32,7 @@ export default function RequestSummary({ request }) {
           <span>Stay</span>
           <strong>
             {formatDate(request.checkInDate)} – {formatDate(request.checkOutDate)} ({request.lengthOfStay}{' '}
-            nights)
+            {request.lengthOfStay === 1 ? 'night' : 'nights'})
           </strong>
         </div>
         <div>

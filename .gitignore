@@ -8,3 +8,13 @@ client/dist/
 server/.env
 .vite/
 coverage/
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+
+# Playwright CLI output (may contain credentials)
+.playwright-cli/
+auth.json
+*-auth.json
+*.auth-state.json

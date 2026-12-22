@@ -148,10 +148,12 @@ export default function NewOption() {
             <label>
               City
               <input value={form.city} onChange={(e) => update('city', e.target.value)} />
+              {errors.city && <span className="field-error">{errors.city}</span>}
             </label>
             <label>
               State / region
               <input value={form.stateRegion} onChange={(e) => update('stateRegion', e.target.value)} />
+              {errors.stateRegion && <span className="field-error">{errors.stateRegion}</span>}
             </label>
             <label>
               Postal code
@@ -161,6 +163,7 @@ export default function NewOption() {
             <label>
               Country
               <input value={form.country} onChange={(e) => update('country', e.target.value)} />
+              {errors.country && <span className="field-error">{errors.country}</span>}
             </label>
           </div>
 
@@ -173,6 +176,7 @@ export default function NewOption() {
                 value={form.availableFrom}
                 onChange={(e) => update('availableFrom', e.target.value)}
               />
+              {errors.availableFrom && <span className="field-error">{errors.availableFrom}</span>}
             </label>
             <label>
               Available to
@@ -278,6 +282,7 @@ export default function NewOption() {
                   value={form.maxPets}
                   onChange={(e) => update('maxPets', e.target.value)}
                 />
+                {errors.maxPets && <span className="field-error">{errors.maxPets}</span>}
               </label>
               <label>
                 Size / breed limits
@@ -314,6 +319,7 @@ export default function NewOption() {
                   value={form.parkingSpaces}
                   onChange={(e) => update('parkingSpaces', e.target.value)}
                 />
+                {errors.parkingSpaces && <span className="field-error">{errors.parkingSpaces}</span>}
               </label>
               <label>
                 Type
