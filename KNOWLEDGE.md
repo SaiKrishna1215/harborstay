@@ -538,6 +538,7 @@ UI form errors also include client-side strings such as `Required`, `Check-out m
 - Docker API healthcheck uses Node `fetch` against `/api/health`. Web healthcheck uses `wget` against `/`.
 - The API image runs as uid 1001. The web image uses `nginxinc/nginx-unprivileged` on port 8080.
 - Playwright is configured in `playwright.config.js`. Tests live in `e2e/` and default to the Docker app at `http://localhost:8081`. Override with `BASE_URL` for the local Vite app at `http://localhost:5173`. Treat the admin password as an environment secret obtained from seed logs.
+- GitHub Actions runs the regression suite from `.github/workflows/regression.yml` on pull requests and on pushes to `main`. The workflow starts Docker Compose, reads the seeded admin password from seed logs, and runs `npm test`.
 
 ## 15. Suggested Playwright coverage
 

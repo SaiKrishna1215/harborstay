@@ -148,6 +148,16 @@ Do not hard-code the seeded admin password. Read it from seed logs and pass `ADM
 
 The seed test is `e2e/seed.spec.ts`. Test plans go in `specs/`. Browser automation with Playwright CLI is documented in `.claude/skills/playwright-cli/SKILL.md`. If the global `playwright-cli` command is unavailable, use `npx playwright cli`.
 
+## GitHub Actions
+
+The regression suite runs in GitHub Actions from `.github/workflows/regression.yml`.
+
+- Open a pull request to run the suite before merge.
+- Pushes to `main` also run the suite.
+- The workflow starts the Docker app, reads the seeded admin password from Compose logs, and runs `npm test`.
+
+Protect `main` with a required **Playwright regression** check so a pull request cannot merge until the suite passes. GitHub Actions starts after a branch is pushed; the pull request is the gate before those changes land on `main`.
+
 ## Auth notes
 
 - JWT is stored in an httpOnly cookie.
