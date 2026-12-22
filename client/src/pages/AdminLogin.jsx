@@ -14,6 +14,8 @@ export default function AdminLogin() {
   const notice = location.state?.notice;
 
   if (user?.role === 'admin') return <Navigate to="/admin/users" replace />;
+  if (user?.role === 'requester') return <Navigate to="/requests" replace />;
+  if (user?.role === 'supplier') return <Navigate to="/opportunities" replace />;
 
   async function onSubmit(event) {
     event.preventDefault();

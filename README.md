@@ -119,6 +119,35 @@ npm run dev:client
 
 Requesters can cancel a request while it is `open` or `options_received`. After an option is selected, cancellation is closed.
 
+## End-to-end tests
+
+Playwright tests live in `e2e/` and use role-based locators. Start the app first, then run the suite from the repository root.
+
+```bash
+npm install
+npx playwright install
+npm test
+```
+
+By default tests hit the Docker app at [http://localhost:8081](http://localhost:8081). Point them at the local Vite app with:
+
+```bash
+BASE_URL=http://localhost:5173 npm test
+```
+
+Useful commands:
+
+| Command | Purpose |
+| --- | --- |
+| `npm test` | Run the Playwright suite |
+| `npm run test:e2e:ui` | Open Playwright UI mode |
+| `npm run test:e2e:headed` | Run with a visible browser |
+| `npm run test:e2e:report` | Open the last HTML report |
+
+Do not hard-code the seeded admin password. Read it from seed logs and pass `ADMIN_EMAIL` and `ADMIN_PASSWORD` in the environment when a test needs an admin session. See `e2e/.env.example`.
+
+The seed test is `e2e/seed.spec.ts`. Test plans go in `specs/`. Browser automation with Playwright CLI is documented in `.claude/skills/playwright-cli/SKILL.md`. If the global `playwright-cli` command is unavailable, use `npx playwright cli`.
+
 ## Auth notes
 
 - JWT is stored in an httpOnly cookie.
@@ -132,6 +161,9 @@ Requesters can cancel a request while it is `open` or `options_received`. After 
 ```
 client/              React UI, nginx image
 server/              Express API, models, seed script
+e2e/                 Playwright tests
+specs/               Playwright test plans
+playwright.config.js Playwright runner config
 compose.yaml         MongoDB + API + web
 render.yaml          Render Blueprint for UI + API
 .env.example         Docker Compose overrides

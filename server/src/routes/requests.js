@@ -86,11 +86,15 @@ router.get('/:id', requireRole('requester', 'supplier'), async (req, res) => {
     });
   }
 
-  const ownOption = await HousingOption.findOne({
+  const ownOptions = await HousingOption.find({
     requestId: request._id,
     supplierId: req.user._id,
-  });
-  const visible = ['open', 'options_received'].includes(request.status) || Boolean(ownOption);
+  }).sort({ createdAt: -1 });
+  const ownOption =
+    ownOptions.find((option) => option.status === 'submitted' || option.status === 'selected') ||
+    ownOptions[0] ||
+    null;
+  const visible = ['open', 'options_received'].includes(request.status) || ownOptions.length > 0;
   if (!visible) {
     return res.status(403).json({ error: 'You do not have access to this request' });
   }

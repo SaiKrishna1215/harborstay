@@ -70,6 +70,9 @@ server/                 Express API
   src/middleware/       Cookie JWT auth and role checks
   src/utils/            Validation, cookies, password generation
   src/scripts/seedAdmin.js
+e2e/                    Playwright tests
+specs/                  Playwright test plans
+playwright.config.js    Playwright runner config
 compose.yaml            mongo + seed + api + web
 .env.example            Compose overrides
 server/.env.example     Local API env
@@ -123,7 +126,7 @@ Local API env:
 
 `npm run seed:admin` creates `admin@harborstay.local` only if no admin exists. It prints the password once and stores only the bcrypt hash. Re-running the script does not reset the password.
 
-Root scripts: `dev`, `dev:server`, `dev:client`, `seed:admin`, `start:mongo`, `docker:up`, `docker:logs`, `docker:down`.
+Root scripts: `dev`, `dev:server`, `dev:client`, `seed:admin`, `start:mongo`, `docker:up`, `docker:logs`, `docker:down`, `test`, `test:e2e`, `test:e2e:ui`, `test:e2e:headed`, `test:e2e:report`.
 
 ## 5. Authentication and session
 
@@ -534,7 +537,7 @@ UI form errors also include client-side strings such as `Required`, `Check-out m
 - User `status` values `invited` and `disabled` exist on the model. The current admin UI always creates `active` users and has no disable control.
 - Docker API healthcheck uses Node `fetch` against `/api/health`. Web healthcheck uses `wget` against `/`.
 - The API image runs as uid 1001. The web image uses `nginxinc/nginx-unprivileged` on port 8080.
-- There is no automated test suite in this repository yet. Playwright tests should target the Docker app at `http://localhost:8081` or the local Vite app at `http://localhost:5173`, and should treat admin password as an environment secret obtained from seed logs.
+- Playwright is configured in `playwright.config.js`. Tests live in `e2e/` and default to the Docker app at `http://localhost:8081`. Override with `BASE_URL` for the local Vite app at `http://localhost:5173`. Treat the admin password as an environment secret obtained from seed logs.
 
 ## 15. Suggested Playwright coverage
 

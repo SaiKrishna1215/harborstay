@@ -1,0 +1,23 @@
+{
+  "emailDomain": "example.com",
+  "requesterLocal": "requester",
+  "supplierLocal": "supplier",
+  "nobodyLocal": "nobody",
+  "guestPrefix": "Guest",
+  "supplierPrefix": "Supplier",
+  "password": "HarborStay1",
+  "nextPassword": "HarborStay2",
+  "thirdPassword": "HarborStay3",
+  "shortPassword": "short12",
+  "unknownPassword": "not-the-password",
+  "malformedEmail": "not-an-email",
+  "anyPassword": "whatever1",
+  "resetCurrent": "current-pass",
+  "resetNew": "longenough1",
+  "resetMismatch": "longenough2",
+  "wrongCurrent": "wrong-current",
+  "roles": {
+    "requester": "Requester",
+    "supplier": "Supplier"
+  }
+}
